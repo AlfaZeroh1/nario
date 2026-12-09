@@ -1,12 +1,24 @@
-# Nario Labs
-Options -Indexes
+# Nario Labs .htaccess
+Options -Indexes +FollowSymLinks
+RewriteEngine On
+
+# 1. Custom 404 Error Document
 ErrorDocument 404 /404.php
 
-# Never serve config, includes or raw data
+# 2. Never serve config, includes, or raw data files securely
 <FilesMatch "^(config(\.sample)?\.php|.*\.sql|.*\.md)$">
   Require all denied
 </FilesMatch>
 RedirectMatch 404 ^/(includes|data)/
+
+# 3. Redirect direct .php requests to clean URLs (Optional, prevents duplicate content)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,7}\s/+(.+)\.php[\s?] [NC]
+RewriteRule ^(.+)\.php$ /$1 [R=301,L]
+
+# 4. Internally map clean URLs to actual .php files if they exist
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^\s]+)$ $1.php [L]
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
