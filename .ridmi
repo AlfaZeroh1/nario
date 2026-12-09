@@ -31,6 +31,15 @@ Each spiral card alternates between the logo and a live, scaled-down view of the
 Many sites (Google, banks, most big brands) **block being shown in frames**, and for those the browser shows a blank or error box.
 For those partners, either upload a **website screenshot** (it replaces the live frame) or untick **Show the live website**.
 
+### Invoices (`/admin/invoices`)
+- **New invoice** opens the generator: type (invoice, proforma, quotation, receipt), currency, headline, details, client, the bill of quantities (line items and section headings, drag to reorder), discount, tax and amount paid. Totals update live and are recalculated on the server when you save.
+- Each invoice is a row in `invoices`, and its BOQ lines are in `invoice_items`. The tables are created automatically the first time you open Invoices (or run `data/migrations/2026-12-09-invoices.sql`).
+- **Every save is a new version.** `invoice_revisions` keeps who changed it, when, an optional note, a list of what changed and a full JSON snapshot. A self-contained HTML copy is also written to `data/invoices/<id>-<number>/v<N>.html`. The History panel opens or downloads any version.
+- **Print / Save PDF** prints only the invoice on A4. Choose "Save as PDF" in the print dialog and the file is named after the invoice number.
+- Only drafts can be deleted. Void anything already sent so its history stays.
+- Your company details, numbering prefix, default currency, tax, payment details and terms are under **Settings → Invoices**.
+- `data/` must be writable by the web server for the HTML copies. If it is not, versions are still saved in the database and downloads are rebuilt from there.
+
 ## Where things live
 ```
 index.php about.php services.php products.php partners.php games.php contact.php 404.php

@@ -18,7 +18,16 @@ $groups = [
         'handle' => 'Handle', 'instagram' => 'Instagram URL', 'x' => 'X / Twitter URL', 'tiktok' => 'TikTok URL',
         'linkedin' => 'LinkedIn URL', 'youtube' => 'YouTube URL', 'facebook' => 'Facebook URL', 'github' => 'GitHub URL',
     ],
+    'Invoices' => [
+        'invoice_company' => 'Company name on invoices', 'invoice_tax_pin' => 'Your tax PIN (e.g. KRA PIN)',
+        'invoice_address' => 'Company address', 'invoice_website' => 'Website shown on invoices',
+        'invoice_prefix' => 'Number prefix (NL gives NL-2026-0001)', 'invoice_currency' => 'Default currency (e.g. KES, USD)',
+        'invoice_tax_label' => 'Default tax label', 'invoice_tax_rate' => 'Default tax rate % (0 for none)',
+        'invoice_due_days' => 'Days until due', 'invoice_footer' => 'Footer line',
+        'invoice_payment' => 'How to pay (M-Pesa paybill, bank details…)', 'invoice_terms' => 'Default terms',
+    ],
 ];
+$textareas = ['meta_description', 'invoice_address', 'invoice_payment', 'invoice_terms'];
 
 $action = $_POST['action'] ?? '';
 if ($action === 'settings') {
@@ -30,6 +39,9 @@ if ($action === 'settings') {
                 $val = 'https://' . $val;
             }
             if ($k === 'whatsapp') $val = preg_replace('/\D/', '', $val);
+            if ($k === 'invoice_currency') $val = strtoupper(substr(preg_replace('/[^A-Za-z]/', '', $val), 0, 3));
+            if (in_array($k, ['invoice_tax_rate', 'invoice_due_days'], true)) $val = (string)max(0, (float)$val);
+            if (in_array($k, $textareas, true)) $val = str_replace("\r\n", "\n", $val);
             $st->execute([$k, mb_substr($val, 0, 2000)]);
         }
     }
@@ -59,8 +71,8 @@ admin_head('Settings', 'settings');
     <h2><?= e($title) ?></h2>
     <div class="grid2">
       <?php foreach ($fields as $k => $label): ?>
-        <label class="<?= in_array($k, ['meta_description', 'whatsapp_message'], true) ? 'span2' : '' ?>"><?= e($label) ?>
-          <?php if ($k === 'meta_description'): ?><textarea name="<?= $k ?>" rows="3"><?= e(S($k)) ?></textarea>
+        <label class="<?= in_array($k, ['meta_description', 'whatsapp_message', 'invoice_payment', 'invoice_terms'], true) ? 'span2' : '' ?>"><?= e($label) ?>
+          <?php if (in_array($k, $textareas, true)): ?><textarea name="<?= $k ?>" rows="3"><?= e(S($k)) ?></textarea>
           <?php else: ?><input name="<?= $k ?>" value="<?= e(S($k)) ?>"><?php endif; ?>
         </label>
       <?php endforeach; ?>

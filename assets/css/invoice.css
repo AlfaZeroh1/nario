@@ -1,0 +1,99 @@
+/* Nario Labs: printable invoice (A4). Also inlined into the stored copy of every version. */
+.inv-paper {
+  --ink: #12110f; --soft: #5d5a52; --line: #e6e0d0; --gold: #c9971f; --gold-hi: #f4c542; --night: #07070d;
+  position: relative; overflow: hidden;
+  width: 210mm; min-height: 297mm; margin: 0 auto; padding: 0 0 16mm;
+  background: #fff; color: var(--ink);
+  font: 10pt/1.5 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  box-shadow: 0 30px 80px -30px rgba(0,0,0,.6);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.inv-paper * { box-sizing: border-box; }
+.inv-paper h1, .inv-paper h2 { font-family: 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; margin: 0; letter-spacing: .02em; }
+
+/* Header band: black and gold, with a subtle kente-like stripe */
+.inv-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10mm;
+  padding: 11mm 14mm 10mm; background: var(--night); color: #f5f1e6; position: relative;
+}
+.inv-head::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -3mm; height: 3mm;
+  background: repeating-linear-gradient(90deg, var(--gold-hi) 0 14mm, #07070d 14mm 15mm, #c9971f 15mm 22mm, #07070d 22mm 23mm);
+}
+.inv-brand { display: flex; align-items: center; gap: 5mm; }
+.inv-mark { width: 17mm; height: auto; flex: none; }
+.inv-word { font: 800 19pt/1 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; color: var(--gold-hi); letter-spacing: .04em; }
+.inv-from { margin-top: 2mm; font-size: 8.4pt; line-height: 1.5; color: #c9c3b3; }
+.inv-title { text-align: right; }
+.inv-title h1 { font-size: 30pt; line-height: .95; color: #fff; }
+.inv-no { margin-top: 2mm; font-weight: 700; color: var(--gold-hi); font-size: 11pt; letter-spacing: .04em; }
+
+.inv-meta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 10mm; padding: 11mm 14mm 6mm; }
+.inv-k { display: block; font-size: 7.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); margin-bottom: 1.5mm; }
+.inv-to strong, .inv-to .strong { display: block; font-size: 12pt; font-weight: 700; }
+.inv-to div { color: var(--soft); }
+.inv-facts { margin: 0; display: grid; gap: 1.2mm; align-content: start; }
+.inv-facts div { display: flex; justify-content: space-between; gap: 6mm; padding-bottom: 1.2mm; border-bottom: 1px solid var(--line); }
+.inv-facts dt { color: var(--soft); }
+.inv-facts dd { margin: 0; font-weight: 600; text-align: right; }
+.inv-facts .inv-due { margin-top: 2mm; padding: 3mm 4mm; border: 0; border-radius: 3mm; background: #fbf4df; }
+.inv-facts .inv-due dt { color: var(--ink); font-weight: 700; }
+.inv-facts .inv-due dd { font-size: 12.5pt; font-weight: 700; }
+
+.inv-intro { margin: 0 14mm 5mm; padding: 4mm 5mm; border-left: 1.2mm solid var(--gold-hi); background: #faf8f3; }
+.inv-intro h2 { font-size: 15pt; }
+.inv-intro p { margin: 1mm 0 0; color: var(--soft); }
+
+/* Bill of quantities */
+.inv-boq { width: calc(100% - 28mm); margin: 0 14mm; border-collapse: collapse; }
+.inv-boq th { background: var(--night); color: var(--gold-hi); font-size: 7.6pt; text-transform: uppercase; letter-spacing: .1em; text-align: left; padding: 2.6mm 2.5mm; }
+.inv-boq th:first-child { border-radius: 2mm 0 0 2mm; } .inv-boq th:last-child { border-radius: 0 2mm 2mm 0; }
+.inv-boq td { padding: 2.6mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+.inv-boq td small { display: block; color: var(--soft); font-size: 8.4pt; margin-top: .6mm; }
+.inv-boq tbody tr { break-inside: avoid; }
+.inv-boq .c-no { width: 8mm; color: var(--soft); }
+.inv-boq .c-unit { width: 16mm; color: var(--soft); }
+.inv-boq .c-num { width: 25mm; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.inv-boq th.c-num { text-align: right; }
+.inv-boq tr.inv-sec td { padding-top: 4mm; font: 800 10.5pt 'Big Shoulders Display', Impact, sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); border-bottom: 1.5px solid var(--gold-hi); }
+.inv-boq tr.inv-sec small { font-family: 'Space Grotesk', sans-serif; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.inv-empty { text-align: center; color: var(--soft); padding: 8mm !important; }
+
+.inv-bottom { display: grid; grid-template-columns: 1fr 72mm; gap: 10mm; padding: 6mm 14mm 0; break-inside: avoid; }
+.inv-block { margin-bottom: 4mm; }
+.inv-block p, .inv-terms p { margin: 0; color: var(--soft); font-size: 8.8pt; }
+.inv-totals { width: 100%; border-collapse: collapse; align-self: start; font-variant-numeric: tabular-nums; }
+.inv-totals th { text-align: left; font-weight: 500; color: var(--soft); padding: 1.6mm 0; }
+.inv-totals td { text-align: right; padding: 1.6mm 0; font-weight: 600; white-space: nowrap; }
+.inv-totals .inv-grand th, .inv-totals .inv-grand td { padding: 3mm 3.5mm; background: var(--night); color: var(--gold-hi); font-size: 12pt; font-weight: 700; }
+.inv-totals .inv-grand th { border-radius: 2mm 0 0 2mm; } .inv-totals .inv-grand td { border-radius: 0 2mm 2mm 0; }
+.inv-totals .inv-balance th, .inv-totals .inv-balance td { color: var(--ink); font-weight: 700; border-top: 1.5px solid var(--ink); }
+
+.inv-terms { margin: 7mm 14mm 0; padding-top: 4mm; border-top: 1px solid var(--line); break-inside: avoid; }
+
+.inv-foot {
+  position: absolute; left: 14mm; right: 14mm; bottom: 7mm;
+  display: flex; justify-content: space-between; gap: 6mm;
+  font-size: 7.6pt; color: var(--soft); border-top: 1px solid var(--line); padding-top: 2.5mm;
+}
+
+/* Status stamp */
+.inv-stamp {
+  position: absolute; top: 74mm; left: 64mm; z-index: 2; transform: rotate(-14deg);
+  padding: 2mm 6mm; border: 1.2mm solid; border-radius: 3mm;
+  font: 800 24pt/1 'Big Shoulders Display', Impact, sans-serif; letter-spacing: .12em; opacity: .55; pointer-events: none;
+}
+.inv-stamp.paid { color: #0f8a5f; } .inv-stamp.void { color: #c0392b; } .inv-stamp.draft { color: #9a9488; }
+
+/* Stored copy opened on its own */
+body.inv-standalone { margin: 0; padding: 10mm 0; background: #2a2823; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  body.inv-standalone { padding: 0; }
+  .inv-paper { box-shadow: none; margin: 0; width: 210mm; min-height: 297mm; }
+}
+@media screen and (max-width: 900px) {
+  .inv-stage .inv-paper, body.inv-standalone .inv-paper { zoom: .5; }
+}

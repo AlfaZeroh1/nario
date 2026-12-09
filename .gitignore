@@ -5,6 +5,8 @@ sql/
 uploads/*
 !uploads/.htaccess
 !uploads/.gitkeep
+# Generated invoice copies (client data)
+data/invoices/
 
 # Tooling
 .preview/
