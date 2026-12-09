@@ -46,6 +46,19 @@ const DEFAULT_SETTINGS = [
     'facebook'         => 'https://www.facebook.com/nario_labs',
     'github'           => 'https://github.com/nario-labs',
     'founded'          => '2026',
+    /* Invoice generator defaults (Settings → Invoices) */
+    'invoice_company'  => 'Nario Labs',
+    'invoice_address'  => 'Nairobi, Kenya',
+    'invoice_website'  => '',
+    'invoice_tax_pin'  => '',
+    'invoice_prefix'   => 'NL',
+    'invoice_currency' => 'KES',
+    'invoice_tax_label'=> 'VAT',
+    'invoice_tax_rate' => '16',
+    'invoice_due_days' => '14',
+    'invoice_payment'  => '',
+    'invoice_terms'    => "Payment is due within 14 days of the invoice date.\nWork is released once payment is received.",
+    'invoice_footer'   => '',
 ];
 
 function config(string $key, $default = null)

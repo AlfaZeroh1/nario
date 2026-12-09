@@ -12,6 +12,9 @@ ErrorDocument 404 /404.php
 RedirectMatch 404 ^/(includes|data)/
 
 # 3. Redirect direct .php requests to clean URLs (Optional, prevents duplicate content)
+#    GET only: a 301 turns a POST into a GET and drops the form data
+#    (contact form, CMS saves, drag-to-reorder).
+RewriteCond %{REQUEST_METHOD} =GET
 RewriteCond %{THE_REQUEST} ^[A-Z]{3,7}\s/+(.+)\.php[\s?] [NC]
 RewriteRule ^(.+)\.php$ /$1 [R=301,L]
 

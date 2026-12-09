@@ -91,6 +91,7 @@ function admin_head(string $title, string $active): void
     $unread = unread_count();
     $links = ['index' => ['Dashboard', 'grid']];
     foreach (ITEM_TYPES as $t => $meta) $links['items.php?type=' . $t] = [$meta['label'], ['partner' => 'handshake', 'client' => 'users', 'product' => 'layers', 'game' => 'game'][$t]];
+    $links['invoices'] = ['Invoices', 'receipt'];
     $links['messages'] = ['Messages', 'mail'];
     $links['settings'] = ['Settings', 'cog'];
     ?><!doctype html>
